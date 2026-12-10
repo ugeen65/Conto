@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Conto</title>
+  <meta name="description" content="Spese di famiglia: entrate, uscite, categorie, tag e cartelle.">
+  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Conto">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- MOVIMENTI -->
+    <section class="view" id="view-movimenti" data-view="movimenti">
+      <header class="topbar">
+        <h1>Movimenti</h1>
+      </header>
+      <div class="month-nav">
+        <button class="icon-btn" id="month-prev" aria-label="Mese precedente">‹</button>
+        <button class="month-label" id="month-label" aria-label="Scegli periodo"></button>
+        <button class="icon-btn" id="month-next" aria-label="Mese successivo">›</button>
+      </div>
+      <div class="summary" id="summary"></div>
+      <div class="filters">
+        <input type="search" id="search" placeholder="Cerca descrizione, tag, categoria" autocomplete="off">
+        <div class="chips" id="folder-chips"></div>
+        <div class="active-filters" id="active-filters"></div>
+      </div>
+      <p class="hint" id="swipe-hint">Scorri un movimento a sinistra per eliminarlo, a destra per scegliere cartella, categoria e tag.</p>
+      <ul class="tx-list" id="tx-list"></ul>
+      <button class="fab" id="add-btn" aria-label="Nuovo movimento">+</button>
+    </section>
+
+    <!-- RIEPILOGO -->
+    <section class="view" id="view-riepilogo" data-view="riepilogo" hidden>
+      <header class="topbar"><h1>Riepilogo</h1></header>
+      <div class="month-nav">
+        <button class="icon-btn" id="month-prev-2" aria-label="Mese precedente">‹</button>
+        <button class="month-label" id="month-label-2" aria-label="Scegli periodo"></button>
+        <button class="icon-btn" id="month-next-2" aria-label="Mese successivo">›</button>
+      </div>
+      <div id="report"></div>
+    </section>
+
+    <!-- CARTELLE -->
+    <section class="view" id="view-cartelle" data-view="cartelle" hidden>
+      <header class="topbar">
+        <h1>Cartelle</h1>
+        <button class="text-btn" id="new-folder-btn">Nuova</button>
+      </header>
+      <ul class="group-list" id="folder-list"></ul>
+      <p class="footnote">Tocca una cartella per vedere i suoi movimenti. Puoi spostare un movimento in una cartella scorrendolo a destra.</p>
+    </section>
+
+    <!-- IMPOSTAZIONI -->
+    <section class="view" id="view-altro" data-view="altro" hidden>
+      <header class="topbar"><h1>Impostazioni</h1></header>
+      <h2 class="section-title">Categorie uscite</h2>
+      <ul class="group-list" id="cat-list-out"></ul>
+      <button class="row-btn" data-new-cat="out">＋ Nuova categoria di uscita</button>
+      <h2 class="section-title">Categorie entrate</h2>
+      <ul class="group-list" id="cat-list-in"></ul>
+      <button class="row-btn" data-new-cat="in">＋ Nuova categoria di entrata</button>
+      <h2 class="section-title">Tag</h2>
+      <ul class="group-list" id="tag-list"></ul>
+      <h2 class="section-title">Backup</h2>
+      <ul class="group-list">
+        <li><button class="row-btn plain" id="backup-btn">💾 Fai un backup</button></li>
+        <li><button class="row-btn plain" id="restore-btn">📥 Ripristina da backup</button></li>
+        <li><button class="row-btn plain" id="csv-btn">📊 Esporta in CSV (Numbers/Excel)</button></li>
+      </ul>
+      <p class="footnote" id="last-backup"></p>
+      <h2 class="section-title">Dati</h2>
+      <ul class="group-list">
+        <li><button class="row-btn plain danger" id="reset-btn">Cancella tutti i dati</button></li>
+      </ul>
+      <p class="footnote">I dati restano solo su questo iPhone, nel browser. Fai un backup ogni tanto. Versione <span id="app-version"></span>.</p>
+      <input type="file" id="restore-file" accept="application/json,.json" hidden>
+    </section>
+
+    <nav class="tabbar">
+      <button data-tab="movimenti" class="active"><span>📒</span>Movimenti</button>
+      <button data-tab="riepilogo"><span>📊</span>Riepilogo</button>
+      <button data-tab="cartelle"><span>🗂️</span>Cartelle</button>
+      <button data-tab="altro"><span>⚙️</span>Impostazioni</button>
+    </nav>
+  </div>
+
+  <div class="backdrop" id="backdrop" hidden></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden></div>
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
