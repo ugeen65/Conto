@@ -1,4 +1,93 @@
-# Conto · spese di famiglia
+# Conto · family expenses / spese di famiglia
+
+**[English](#english)** · **[Italiano](#italiano)**
+
+# English
+
+A web app for iPhone to keep track of your family's income and expenses.
+It runs in the browser, installs on the Home Screen like an app, works offline
+too, and needs no server: your data stays on the iPhone.
+
+The app's interface is in Italian; the names of its screens are given here in brackets.
+
+## What it does
+
+- **Transactions** (*Movimenti*): every income or expense has an amount, date, description,
+  **category**, one or more **tags** and a **folder**.
+- **Swipe left** on a transaction to delete it (an undo button, “Annulla”, appears for a few seconds).
+- **Swipe right** on a transaction to choose **which folder, category and tag** to give it.
+  You can also create a new folder from there.
+- **Tap** a transaction to open and edit it.
+- **Folders** (*Cartelle*): create, rename and delete them; tap a folder to see its transactions.
+- **Categories**: ready to use (groceries, home, bills, salary…); you can edit them and add
+  more in Settings (*Impostazioni*), each with its own icon.
+- **Tags**: type them freely (Enter or comma to confirm), with suggestions from those already used.
+  You can rename or delete them in Settings.
+- **Summary** (*Riepilogo*) by month, by year or for all time: totals, plus expenses and income
+  by category, folder and tag.
+- **Search** and filters by folder, category and tag.
+- **Backup**: each time, the app asks where to save it:
+  - **iCloud Drive**: the iOS Share menu opens; choose *Save to Files* → *iCloud Drive*.
+  - **iPhone**: the file is downloaded to the Files app (*Downloads* folder).
+- **Restore** from a backup file and **CSV export** for Numbers or Excel.
+- Automatic light and dark theme.
+
+> A web page cannot write to iCloud by itself: that is why the iCloud option goes
+> through the iOS Share menu, where you choose the iCloud Drive folder.
+
+## Publishing it with GitHub Pages
+
+1. Merge the pull request into the `main` branch.
+2. On GitHub, open **Settings → Pages**.
+3. Under *Build and deployment*, choose **Source: Deploy from a branch**,
+   then the **`main`** branch and the **`/ (root)`** folder, and press **Save**.
+4. After a minute the app is at `https://ugeen65.github.io/conto/`.
+
+## Installing it on the iPhone
+
+1. Open the address above in **Safari**.
+2. Tap the **Share** button (the square with the arrow).
+3. Choose **Add to Home Screen** and confirm.
+4. Open *Conto* from its icon: it opens full screen, like an app.
+
+## Where the data is stored (important)
+
+The data is saved in the iPhone's browser (`localStorage`), not on a server.
+
+- Always use the app from its Home Screen icon: iOS does not clear unused data
+  for installed apps.
+- If you delete the app from the Home Screen or clear Safari's data, your transactions are lost.
+- Data does not sync between phones: each iPhone has its own.
+  To move it to another phone, make a backup and restore it there.
+- **Make a backup every now and then.** Settings shows the date of the last one.
+
+## Trying it on a computer
+
+There is nothing to install. From the project folder:
+
+```sh
+python3 -m http.server 8000
+```
+
+then open `http://localhost:8000`. To simulate the iPhone, use the device mode
+in your browser's Developer Tools.
+
+## Project files
+
+| File | Contents |
+| --- | --- |
+| `index.html` | Structure of the screens |
+| `styles.css` | Appearance (iOS style, light/dark theme) |
+| `app.js` | All the logic: data, swipes, folders, categories, tags, backup |
+| `sw.js` | Service worker for offline use |
+| `manifest.webmanifest`, `icons/` | Name and icons for installation |
+
+When you change the app, increase `VERSION` in `sw.js` (and `APP_VERSION` in `app.js`)
+so that iPhones download the new version.
+
+---
+
+# Italiano
 
 Web app per iPhone per tenere traccia di entrate e uscite della famiglia.
 Funziona nel browser, si installa sulla schermata Home come un'app, va anche
